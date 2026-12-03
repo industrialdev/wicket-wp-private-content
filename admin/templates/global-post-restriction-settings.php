@@ -10,9 +10,7 @@
     }    
 ?>
 <form method="post" action=""  class="wppcp-settings-form">
-
-    <?php echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/global-post-page-protection/',
-     'global-post-restrictions')); ?> 
+ 
 
     <table class="form-table wppcp-settings-list">
                 <tr>

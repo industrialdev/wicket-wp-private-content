@@ -7,9 +7,6 @@
 
 <form method="post" action=""  class="wppcp-settings-form">
 
-    <?php echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/protect-entire-site-single-password/',
-     'global-password-protection-screen')); ?>
-
     <table class="form-table wppcp-settings-list">
                 <tr>
                     <th><label for=""><?php echo __('Global Password Protection Status','wppcp'); ?></label></th>

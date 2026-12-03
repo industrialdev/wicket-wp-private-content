@@ -11,9 +11,6 @@
     
 ?>
 <form method="post" action=""  class="wppcp-settings-form">
-    <?php echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/global-post-page-protection/',
-     'global-page-restrictions')); ?>
-
     <table class="form-table wppcp-settings-list">
                 <tr>
                     <th><label for=""><?php echo __('Enable Global Page Restrictions','wppcp'); ?></label></th>

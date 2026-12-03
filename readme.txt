@@ -13,7 +13,7 @@ Restrict posts, pages, WooCommerce products and custom post types by user role. 
 
 Wicket Private Content protects site content based on user roles and login state. Editors choose a per-post visibility (Everyone, Guests, Members, Selected User Roles, Selected Users) and optional redirection. Works with posts, pages, WooCommerce products, and any public custom post type. Carries the Wicket security fixes for CVE-2025-4390 and CVE-2025-10720, which upstream never shipped.
 
-This is a maintained fork of WP Private Content Plus by Rakhitha Nimesh (GPLv2 or later), adopted after upstream was closed on wordpress.org on 2025-08-05. All data, settings, shortcodes and integrations of the original plugin keep working: deactivate the old plugin and activate this one, no migration needed.
+This is a maintained fork of WP Private Content Plus, adopted after upstream was closed on wordpress.org on 2025-08-05. All data, settings, shortcodes and integrations of the original plugin keep working: deactivate the old plugin and activate this one, no migration needed.
 
 == Installation ==
 

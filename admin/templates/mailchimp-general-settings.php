@@ -1,4 +1,3 @@
-<?php echo wp_kses_post(wppcp_display_pro_block()); ?>
 <table class="form-table wppcp-settings-list">
     <tr>
         <th><label for=""><?php echo __('Enable Mailchimp Module','wppcp_mailchimp'); ?></label></th>

@@ -29,34 +29,6 @@
     }
 
     // $show_*_field is a static inline style; esc_attr() would mangle its quotes into invalid CSS.
-
-    echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/restrict-posts-pages-custom-post-types/',
-     'post-restrictions-meta'));
-?>
-
-
-
-<?php 
-    $pro_info_message_status = isset($wppcp->settings->wppcp_options['information']['pro_info_post_restrictions']) ?
-    $wppcp->settings->wppcp_options['information']['pro_info_post_restrictions'] : '1';
-
-	if($post_type != 'post' && $post_type != 'page' && $pro_info_message_status == '1'){
-	    $message = '<div class="wppcp-pro-info-message-header">'. sprintf(__('Tired of adding protection rules for each %s?','wppcp'),
-	    	ucfirst($post_type)) .'</div>';
-	    $message .= sprintf(__('%sGo PRO%s and save time by adding global protection
-	        to your favorite Custom Post Types.','wppcp'), '<strong>','</strong>' );
-	    $message .= ' <a target="_blank" href="https://www.wpexpertdeveloper.com/global-custom-post-type-protection/?ref=pro-cpt" >'.
-	    			__('View More','wppcp'). '</a>';
-
-	    echo wp_kses_post(wppcp_display_pro_info_box($message,'post_meta_boxes','wppcp_pro_info_post_restrictions'));
-    } 
-
-    if( $pro_info_message_status == '1' && ($post_type == 'post' || $post_type == 'page')){
-    $message = '<div class="wppcp-pro-info-message-header">'.sprintf(__('Tired of adding group of permitted users to each %s?','wppcp'),ucfirst($post_type)).'</div>';
-        $message .= sprintf(__('%sGo PRO%s and add users to user groups or membership levels. Protection rules can be applied on user groups or membership 
-        	levels instead of selecting users for each post/page','wppcp'), '<strong>','</strong>' );
-        echo wp_kses_post(wppcp_display_pro_info_box($message,'post_meta_boxes_large','wppcp_pro_info_post_restrictions'));
-    }
 ?>
 
 <div class="wppcp_post_meta_row">

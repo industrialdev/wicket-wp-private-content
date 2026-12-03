@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fork
 - Import of upstream `wp-private-content-plus` 3.6.2 (last version released before the plugin was closed on wordpress.org on 2025-08-05).
+- Upstream was written by Rakhitha Nimesh and released under GPLv2 or later. This fork continues under the same license; see LICENSE.
 - Rebrand to Wicket Private Content. All upstream internals are preserved for zero-migration compatibility: `wppcp_*` prefixes, post meta keys, options, database tables, shortcodes and text domain.
 
 ### Security
@@ -17,3 +18,6 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - REST visibility checks return a `WP_REST_Response` instead of a `WP_Error`, which fatals other `rest_prepare_*` filters such as WPML.
+
+### Removed
+- All vendor branding, wpexpertdeveloper.com links, PRO upsell screens and the addons feed from the admin surface. Credits for the upstream author live in this changelog and LICENSE only.

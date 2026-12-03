@@ -4,7 +4,7 @@ msgstr ""
 "POT-Creation-Date: 2021-02-17 08:21+0530\n"
 "PO-Revision-Date: 2021-02-17 08:21+0530\n"
 "Last-Translator: \n"
-"Language-Team: WPExpertDeveloper <innovativephp@gmail.com>\n"
+"Language-Team: Wicket <info@wicket.io>\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1622,10 +1622,6 @@ msgstr ""
 msgid "WP Private Content Plus - WooCommrce Product Tab Settings"
 msgstr ""
 
-#: functions.php:25
-msgid "WPExpert Developer"
-msgstr ""
-
 #: functions.php:58
 msgid "Go PRO License"
 msgstr ""
@@ -1835,10 +1831,6 @@ msgstr ""
 
 #: templates/plugin-help.php:110
 msgid "Complete documentation for this plugin is available at "
-msgstr ""
-
-#: templates/plugin-help.php:111
-msgid "WP Expert Developer"
 msgstr ""
 
 #: templates/plugin-help.php:117

@@ -4,26 +4,8 @@
 
 ?>
 
-
-<?php 
-    
-    $pro_info_message_status = isset($wppcp->settings->wppcp_options['information']['pro_info_search_restrictions']) ?
-    $wppcp->settings->wppcp_options['information']['pro_info_search_restrictions'] : '1';
-
-    if($pro_info_message_status == '1'){
-        $message = '<div class="wppcp-pro-info-message-header">'. __('Do you want to block certain user types from searching your important content?','wppcp').'</div>';
-        $message .= sprintf(__('%sGo PRO%s and limit the searchable post types based on user roles.','wppcp'), '<strong>','</strong>' );
-        $message .= ' <a target="_blank" href="https://www.wpexpertdeveloper.com/site-advanced-search-restrictions/?ref=pro-search-res" >'.
-                    __('View More','wppcp'). '</a>';
-        echo wp_kses_post(wppcp_display_pro_info_box($message,'post_meta_boxes','wppcp_pro_info_search_restrictions'));
-    }
-?>
-
 <form method="post" action=""  class="wppcp-settings-form">
 
-    <?php echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/site-search-restrictions/',
-     'search-settings-screen')); ?>
-     
     <table class="form-table wppcp-settings-list">
 
                 <tr>

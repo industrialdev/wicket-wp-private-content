@@ -4,23 +4,7 @@
         
 ?>
 
-<?php 
-    $pro_info_message_status = isset($wppcp->settings->wppcp_options['information']['pro_info_search_restrictions']) ?
-    $wppcp->settings->wppcp_options['information']['pro_info_search_restrictions'] : '1';
-
-    if($pro_info_message_status == '1'){
-        $message = '<div class="wppcp-pro-info-message-header">'. __('Do you think adding search support for custom post types will benfit your users?','wppcp').'</div>';
-        $message .= sprintf(__('%sGo PRO%s and allow users to search custom post types through your site search.','wppcp'), '<strong>','</strong>' );
-        $message .= ' <a target="_blank" href="https://www.wpexpertdeveloper.com/site-advanced-search-restrictions/?ref=pro-search-settings" >'.
-                    __('View More','wppcp'). '</a>';
-        echo wp_kses_post(wppcp_display_pro_info_box($message,'post_meta_boxes','wppcp_pro_info_search_restrictions'));
-    }
-?>
-
 <form method="post" action=""  class="wppcp-settings-form">
-
-    <?php echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/site-search-restrictions/',
-     'search-settings-screen')); ?>
 
     <table class="form-table wppcp-settings-list">               
 

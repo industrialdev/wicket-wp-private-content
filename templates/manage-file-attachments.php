@@ -8,30 +8,10 @@
 
     $upload_dir = wp_upload_dir();
     $upload_dir_url = $upload_dir['baseurl']."/";
-
-    echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/restrict-post-attachments-downloads/',
-     'post-manage-file-attachments'));
 ?>
 
 
 <div id="wppcp-attachments-panel" >
-    <?php 
-        $pro_info_message_status = isset($wppcp->settings->wppcp_options['information']['pro_info_post_attachments']) ?
-    $wppcp->settings->wppcp_options['information']['pro_info_post_attachments'] : '1';
-
-        if($pro_info_message_status == '1'){
-            $message = '<div class="wppcp-pro-info-message-header">'.sprintf(__('Do you want make attachments 
-            completely secured?','wppcp')).'</div>';
-            $message .= sprintf(__('%sGo PRO%s and secure direct access to your attachments. Post attachments added in free version cannot be converted to PRO version. Free version attchments
-         are uploaded to uploads folder and hence you can\'t protect
-        direct access to the files.','wppcp'), '<strong>','</strong>' );
-            $message .= ' <a target="_blank" href="https://www.wpexpertdeveloper.com/restrict-pro-post-attachments-and-downloads/?ref=pro-attachments" >'.
-                        __('View More','wppcp'). '</a>';
-            echo wp_kses_post(wppcp_display_pro_info_box($message,'post_meta_boxes_large','wppcp_pro_info_post_attachments'));
- 
-        }
-        
-    ?>
 
     <div id="wppcp-attachments-panel-upload" ><span><?php _e('Add Files','wppcp'); ?></span></div>
     <div id="wppcp-attachments-panel-files" >

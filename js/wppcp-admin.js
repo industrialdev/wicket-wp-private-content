@@ -553,7 +553,6 @@ jQuery(document).ready(function($) {
     //       }
 
     //   $(this).val('Deactivating..');
-    //   var submit_data = $.post('https://www.test.wpexpertdeveloper.com?wppcp_deactivate=1', data);
     //   submit_data.always(function() {
     //         window.location.href = url;
     //   });

@@ -40,17 +40,6 @@
                     
                 </tr> 
 
-                <tr>
-                    <th><label for=""><?php echo __('License Key','wppcp'); ?></label>
-                            </th>
-                    <td style="width:500px;">
-                        <div><?php _e('You are using <strong>WP Private Content Plus</strong>. No license key is required.','wppcp'); ?></div>
-                        <div><?php _e('To unlock PRO features, pro updates and priority support, consider.','wppcp'); ?>
-                            <br/><a class='wppcp-upgrading-pro-button' href="https://www.wpexpertdeveloper.com/wp-private-content-pro/#plus_license_key"><strong><?php _e('Upgrading to PRO License','wppcp'); ?></strong></a></div>
-                    </td>
-                    
-                </tr> 
-
                 <tr >
                     <th colspan='2' style="width:500px;">
                         <div class='wppcp-settings-section-header'><?php _e('General Settings','wppcp'); ?></div>
@@ -115,8 +104,5 @@
     <?php submit_button(); ?>
 </form>
 
-</div>
-<div id="wppcp-main-settings-sidebar">
-    <?php echo wp_kses_post(wppcp_display_pro_sidebar_info_box()); ?>
 </div>
 <div class="wppcp-clear"></div>

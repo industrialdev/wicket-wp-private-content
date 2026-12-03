@@ -53,7 +53,4 @@ vfvbfd
 </form>
 
 </div>
-<div id="wppcp-main-settings-sidebar">
-    <?php echo wp_kses_post(wppcp_display_pro_sidebar_info_box()); ?>
-</div>
 <div class="wppcp-clear"></div>

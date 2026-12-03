@@ -87,7 +87,7 @@ class WPPCP_Settings{
 
                 $tab = '';
                 
-                $allowed_tabs = array('wppcp_section_general','wppcp_section_information','wppcp_section_user_role_hierarchy','wppcp_section_wppcp_permissions',
+                $allowed_tabs = array('wppcp_section_general','wppcp_section_user_role_hierarchy','wppcp_section_wppcp_permissions',
                     'wppcp_section_global_post','wppcp_section_global_page',
                     'wppcp_section_search_general','wppcp_section_search_restrictions',
                     'wppcp_section_security_ip','wppcp_section_admin_menu',
@@ -187,15 +187,6 @@ class WPPCP_Settings{
         add_submenu_page('wppcp-settings', __('Getting Started', 'wppcp' ), __('Getting Started', 'wppcp'),
             'manage_options','wppcp-help',array(&$this,'help'));
        
-        add_submenu_page('wppcp-settings', __('PRO Version', 'wppcp' ), __('PRO Version', 'wppcp'),
-            'manage_options','wppcp-pro',array(&$this,'pro'));
-       
-        add_submenu_page('wppcp-settings', __('Addons', 'wppcp' ), __('Addons', 'wppcp'),
-            'manage_options','wppcp-pro-addons',array(&$this,'pro_addons'));
-       
-        $url = 'https://www.wpexpertdeveloper.com/wp-private-content-plus-faq';    
-        $label = __('FAQ', 'wppcp');
-        $submenu['wppcp-settings'][] = array( $label , 'manage_options', $url);
 
         
         
@@ -206,7 +197,6 @@ class WPPCP_Settings{
         global $wppcp,$wppcp_settings_data;
         
         add_settings_section( 'wppcp_section_general', __('General Settings','wppcp'), array( &$this, 'wppcp_section_general_desc' ), 'wppcp-general' );
-        add_settings_section( 'wppcp_section_information', __('Information Settings','wppcp'), array( &$this, 'wppcp_section_general_desc' ), 'wppcp-general' );
         add_settings_section( 'wppcp_section_user_role_hierarchy', __('User Role Hierarchy','wppcp'), array( &$this, 'wppcp_section_general_desc' ), 'wppcp-general' );
         add_settings_section( 'wppcp_section_wppcp_permissions', __('Restriction Permissions','wppcp'), array( &$this, 'wppcp_section_general_desc' ), 'wppcp-general' );
         
@@ -256,7 +246,6 @@ class WPPCP_Settings{
 
             case 'general':
                 $this->plugin_settings_tabs['wppcp_section_general']  = __('General Settings','wppcp');
-                $this->plugin_settings_tabs['wppcp_section_information']  = __('Information Settings','wppcp');
                 $this->plugin_settings_tabs['wppcp_section_user_role_hierarchy']  = __('User Role Hierarchy','wppcp');
                 $this->plugin_settings_tabs['wppcp_section_wppcp_permissions']  = __('Restriction Permissions','wppcp');
                 
@@ -351,18 +340,6 @@ class WPPCP_Settings{
                 $wppcp->template_loader->get_template_part('general-settings');            
                 break;
 
-            case 'wppcp_section_information':                
-                $data = isset($private_content_settings['information']) ? $private_content_settings['information'] : array();
-      
-                $wppcp_settings_data['tab'] = $tab;
-                $wppcp_settings_data['pro_info_post_restrictions'] = isset($data['pro_info_post_restrictions']) ? $data['pro_info_post_restrictions'] :'1';
-                $wppcp_settings_data['pro_info_post_attachments'] = isset($data['pro_info_post_attachments']) ? $data['pro_info_post_attachments'] :'1';
-                $wppcp_settings_data['pro_info_search_restrictions'] = isset($data['pro_info_search_restrictions']) ? $data['pro_info_search_restrictions'] :'1';
-                $wppcp_settings_data['pro_info_private_page'] = isset($data['pro_info_private_page']) ? $data['pro_info_private_page'] :'1';
-            
-                $wppcp->template_loader->get_template_part('information-settings');            
-                break;
-            
             case 'wppcp_section_user_role_hierarchy':                
                 $data = isset($private_content_settings['role_hierarchy']) ? $private_content_settings['role_hierarchy'] : array();
             
@@ -610,46 +587,6 @@ class WPPCP_Settings{
         $wppcp_options = get_option('wppcp_options');
         
         $wppcp_options['general'] = $this->settings;
-        update_option('wppcp_options',$wppcp_options);
-        add_action( 'admin_notices', array( $this, 'admin_notices' ) );  
-
-        
-    }
-
-    public function save_wppcp_section_information(){
-        global $wppcp;
-        $this->settings = array();
-        if(isset($_POST['wppcp_information'])){
-            foreach($_POST['wppcp_information'] as $k=>$v){
-                switch ($k) {
-                    case 'pro_info_post_restrictions':
-                    case 'pro_info_post_attachments':
-                    case 'pro_info_search_restrictions':
-                    case 'pro_info_private_page':
-                        $v = sanitize_text_field($v);
-                        $this->settings[$k] = $v;
-                        break;
-
-                }
-                
-            }   
-
-            if(!isset($_POST['wppcp_information']['pro_info_post_restrictions'])){
-                $this->settings['pro_info_post_restrictions'] = 0;
-            }
-            if(!isset($_POST['wppcp_information']['pro_info_post_attachments'])){
-                $this->settings['pro_info_post_attachments'] = 0;
-            }
-            if(!isset($_POST['wppcp_information']['pro_info_search_restrictions'])){
-                $this->settings['pro_info_search_restrictions'] = 0;
-            }
-            if(!isset($_POST['wppcp_information']['pro_info_private_page'])){
-                $this->settings['pro_info_private_page'] = 0;
-            }         
-        }
-        
-        $wppcp_options = get_option('wppcp_options');
-        $wppcp_options['information'] = $this->settings;
         update_option('wppcp_options',$wppcp_options);
         add_action( 'admin_notices', array( $this, 'admin_notices' ) );  
 
@@ -1149,13 +1086,6 @@ class WPPCP_Settings{
     } 
 
 
-    public function pro(){
-        global $wppcp;
-
-        $wppcp->template_loader->get_template_part('plugin-pro');    
-
-    }
-
     public function mailchimp_settings(){
         global $wppcp,$wppcp_settings_data;
         
@@ -1539,12 +1469,6 @@ class WPPCP_Settings{
         }
 
         
-    }
-
-    public function pro_addons(){
-        global $wppcp;
-
-        $wppcp->template_loader->get_template_part('plugin-pro-addons');    
     }
 
     public function load_private_page_user_display(){

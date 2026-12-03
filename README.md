@@ -4,9 +4,9 @@ Restricts posts, pages, WooCommerce products and any custom post type by user ro
 
 ## Origin
 
-- Upstream: `wp-private-content-plus` 3.6.2 by Rakhitha Nimesh (GPL-2.0-or-later), imported pristine in the first commit.
+- Upstream: `wp-private-content-plus` 3.6.2, imported pristine in the first commit.
 - The upstream plugin is dead: closed on wp.org, vendor inactive since ~2021. Wicket maintains this fork from here on.
-- The security patches we had already applied to our vendored copies (see Changelog 1.0.0) are part of this repository's history as reviewable commits.
+- Credits live in CHANGELOG.md and LICENSE.
 
 ## Compatibility surface (do not change casually)
 
@@ -39,7 +39,3 @@ Upstream never shipped fixes; both CVEs were published after the wp.org closure.
 4. Delete the old plugin once verified.
 
 Settings, post meta, shortcodes and REST behavior carry over unchanged.
-
-## Vendor documentation
-
-Upstream feature documentation (still accurate for most features): https://www.wpexpertdeveloper.com/wp-private-content-plus-documentation/
