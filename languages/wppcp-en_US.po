@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Private Content Plus\n"
+"Project-Id-Version: Wicket Private Content\n"
 "POT-Creation-Date: 2021-02-17 08:21+0530\n"
 "PO-Revision-Date: 2021-02-17 08:21+0530\n"
 "Last-Translator: \n"
@@ -60,7 +60,7 @@ msgstr ""
 
 #: admin/templates/general-settings.php:47
 msgid ""
-"You are using <strong>WP Private Content Plus</strong>. No license key is "
+"You are using <strong>Wicket Private Content</strong>. No license key is "
 "required."
 msgstr ""
 
@@ -421,7 +421,7 @@ msgstr ""
 #: admin/templates/restriction-permission-settings.php:28
 msgid ""
 "This setting is used to specify the user roles allowed to add restrictions "
-"on WP Private Content Plus."
+"on Wicket Private Content."
 msgstr ""
 
 #: admin/templates/search-general-settings.php:12
@@ -653,7 +653,7 @@ msgstr ""
 
 #: admin/templates/welcome-screen.php:3 classes/class-wppcp-settings.php:34
 #: classes/class-wppcp-settings.php:35
-msgid "Welcome to WP Private Content Plus"
+msgid "Welcome to Wicket Private Content"
 msgstr ""
 
 #: admin/templates/welcome-screen.php:5
@@ -661,7 +661,7 @@ msgid "Simple Setup - Flexible Restriction Rules - Awesome Features"
 msgstr ""
 
 #: admin/templates/welcome-screen.php:6 templates/plugin-help.php:6
-msgid "Thank you for choosing WP Private Content Plus."
+msgid "Thank you for choosing Wicket Private Content."
 msgstr ""
 
 #: admin/templates/welcome-screen.php:12
@@ -888,17 +888,17 @@ msgid "Permission denied."
 msgstr ""
 
 #: classes/class-wppcp-admin-stats.php:45
-msgid "WP Private Content Plus - Stats"
+msgid "Wicket Private Content - Stats"
 msgstr ""
 
 #: classes/class-wppcp-admin-stats.php:65
 msgid ""
-"Thank you for using <strong>WP Private Content Plus</strong> to protect your "
+"Thank you for using <strong>Wicket Private Content</strong> to protect your "
 "site."
 msgstr ""
 
 #: classes/class-wppcp-admin-stats.php:66
-msgid "You are using WP Private Content Plus to protect following data types."
+msgid "You are using Wicket Private Content to protect following data types."
 msgstr ""
 
 #: classes/class-wppcp-admin-stats.php:75
@@ -1059,11 +1059,11 @@ msgid "No Group found in Trash"
 msgstr ""
 
 #: classes/class-wppcp-groups.php:54
-msgid "WP Private Content Plus - Add New Users"
+msgid "Wicket Private Content - Add New Users"
 msgstr ""
 
 #: classes/class-wppcp-groups.php:63
-msgid "WP Private Content Plus - Group Members"
+msgid "Wicket Private Content - Group Members"
 msgstr ""
 
 #: classes/class-wppcp-groups.php:77
@@ -1147,11 +1147,11 @@ msgid "Please enter valid password."
 msgstr ""
 
 #: classes/class-wppcp-post-attachments.php:25
-msgid "WP Private Content Plus - File Attachments Settings"
+msgid "Wicket Private Content - File Attachments Settings"
 msgstr ""
 
 #: classes/class-wppcp-post-attachments.php:32
-msgid "WP Private Content Plus - Manage File Attachments"
+msgid "Wicket Private Content - Manage File Attachments"
 msgstr ""
 
 #: classes/class-wppcp-post-attachments.php:264
@@ -1197,11 +1197,11 @@ msgid "Submit "
 msgstr ""
 
 #: classes/class-wppcp-private-posts-pages.php:44
-msgid "WP Private Content Plus - Restriction Settings"
+msgid "Wicket Private Content - Restriction Settings"
 msgstr ""
 
 #: classes/class-wppcp-private-posts-pages.php:64
-msgid "WP Private Content Plus - Post Author Restrictions"
+msgid "Wicket Private Content - Post Author Restrictions"
 msgstr ""
 
 #: classes/class-wppcp-private-posts-pages.php:213
@@ -1374,7 +1374,7 @@ msgid "Admin Menu Permissions"
 msgstr ""
 
 #: classes/class-wppcp-settings.php:1508
-msgid "Deactivate WP Private Content Plus"
+msgid "Deactivate Wicket Private Content"
 msgstr ""
 
 #: classes/class-wppcp-settings.php:1514
@@ -1383,7 +1383,7 @@ msgstr ""
 
 #: classes/class-wppcp-settings.php:1515
 msgid ""
-"Just a reminder - Currently WP Private Content Plus is protecting your "
+"Just a reminder - Currently Wicket Private Content is protecting your "
 "important site content. Following content types are \n"
 "                                        protected on your site and these "
 "content will be visible to public once you deactivate the plugin."
@@ -1619,7 +1619,7 @@ msgid "No Woo Product Tab found in Trash"
 msgstr ""
 
 #: classes/class-wppcp-woocommerce-tab-manager.php:80
-msgid "WP Private Content Plus - WooCommrce Product Tab Settings"
+msgid "Wicket Private Content - WooCommrce Product Tab Settings"
 msgstr ""
 
 #: functions.php:58
@@ -1709,7 +1709,7 @@ msgstr ""
 
 #: templates/plugin-help.php:5
 #, php-format
-msgid "Welcome to WP Private Content Plus %s"
+msgid "Welcome to Wicket Private Content %s"
 msgstr ""
 
 #: templates/plugin-help.php:7
@@ -1850,12 +1850,12 @@ msgid "wordpress.org"
 msgstr ""
 
 #: templates/plugin-pro-addons.php:3
-msgid "Add-Ons for WP Private Content Plus"
+msgid "Add-Ons for Wicket Private Content"
 msgstr ""
 
 #: templates/plugin-pro-addons.php:6
 msgid ""
-"Extend the functionality of WP Private Content Plus through these Addons."
+"Extend the functionality of Wicket Private Content through these Addons."
 msgstr ""
 
 #: templates/plugin-pro.php:3
@@ -1865,7 +1865,7 @@ msgstr ""
 #: templates/plugin-pro.php:22
 msgid ""
 "WP Private Content Pro simplifies the process for protecting your important "
-"site content. This is the premium version of WP Private Content Plus. PRO "
+"site content. This is the premium version of Wicket Private Content. PRO "
 "version extends the features of free version and also provides\n"
 " new content restriction types such as Private Groups, Private Content "
 "Blocks, Mailchimp Locker, Advanced Serch Restrictions. More features are "

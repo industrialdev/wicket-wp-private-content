@@ -31,8 +31,8 @@ class WPPCP_Settings{
 
     public function welcome_plus(){
         add_dashboard_page(
-            __( 'Welcome to WP Private Content Plus', 'wppcp' ),
-            __( 'Welcome to WP Private Content Plus', 'wppcp' ),
+            __( 'Welcome to Wicket Private Content', 'wppcp' ),
+            __( 'Welcome to Wicket Private Content', 'wppcp' ),
             apply_filters( 'wppcp_welcome_cap', 'manage_options' ),
             'wppcp-welcome-screen',
             array( $this, 'welcome_screen' )
@@ -1400,14 +1400,14 @@ class WPPCP_Settings{
         
             $display = '  <div id="wppcp-deactivate-popup" class="wppcp-modal-box">
                       <header> <a href="#" class="wppcp-js-modal-close close">×</a>
-                        <h3>'.__('Deactivate WP Private Content Plus','wppcp').'</h3>
+                        <h3>'.__('Deactivate Wicket Private Content','wppcp').'</h3>
                       </header>';
 
             if($protection_count != 0){
                 $display .=  '<div id="wppcp-modal-body-step1">
                                 <div class="wppcp-modal-body">
                                     <div class="wppcp-deactivate-general-message">'.__('Are you sure that you would like to deactivate the plugin?','wppcp').'</div><br/>
-                                    <div style="font-weight:400;font-size:14px;" class="wppcp-deactivate-general-message">'.__('Just a reminder - Currently WP Private Content Plus is protecting your important site content. Following content types are 
+                                    <div style="font-weight:400;font-size:14px;" class="wppcp-deactivate-general-message">'.__('Just a reminder - Currently Wicket Private Content is protecting your important site content. Following content types are 
                                         protected on your site and these content will be visible to public once you deactivate the plugin.','wppcp').'</div>
                                     
                                     '.$table.'

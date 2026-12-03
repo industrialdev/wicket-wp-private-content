@@ -22,14 +22,14 @@ class WPPCP_Post_Attachments{
 
                 	add_meta_box(
                         'wppcp-post-file-attachments-general',
-                        __( 'WP Private Content Plus - File Attachments Settings', 'wppcp' ),
+                        __( 'Wicket Private Content - File Attachments Settings', 'wppcp' ),
                         array($this,'file_attachments_settings'),
                         $post_type
                     );
 
                     add_meta_box(
                         'wppcp-post-file-attachments',
-                        __( 'WP Private Content Plus - Manage File Attachments', 'wppcp' ),
+                        __( 'Wicket Private Content - Manage File Attachments', 'wppcp' ),
                         array($this,'manage_file_attachments'),
                         $post_type
                     );

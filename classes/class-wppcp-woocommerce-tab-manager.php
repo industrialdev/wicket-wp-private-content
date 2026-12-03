@@ -77,7 +77,7 @@ class WPPCP_Woocommerce_Tab_Manager{
         if(current_user_can('manage_options') || current_user_can('wppcp_manage_options') || apply_filters('wppcp_restriction_setting_meta_box_visibility',false,array() ) ){
                 add_meta_box(
                     'wppcp-woo-product-tab-restrictions',
-                    __( 'WP Private Content Plus - WooCommrce Product Tab Settings', 'wppcp' ),
+                    __( 'Wicket Private Content - WooCommrce Product Tab Settings', 'wppcp' ),
                     array($this,'add_woo_tabs_restrictions'),
                     'wppcp_fproduct_tabs',
                     'normal',

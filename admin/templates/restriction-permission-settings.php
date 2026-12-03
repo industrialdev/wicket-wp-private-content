@@ -25,7 +25,7 @@
                     <?php } ?>  
                 <?php } ?>
                 
-                <div class='wppcp-settings-help'><?php _e('This setting is used to specify the user roles allowed to add restrictions on WP Private Content Plus.','wppcp'); ?></div>
+                <div class='wppcp-settings-help'><?php _e('This setting is used to specify the user roles allowed to add restrictions on Wicket Private Content.','wppcp'); ?></div>
            
         </td>
         </tr>           

@@ -10,7 +10,7 @@
     "platform-check": false,
     "sort-packages": true
   },
-  "description": "Restricts posts, pages, WooCommerce products and custom post types by user role. Wicket-maintained fork of WP Private Content Plus.",
+  "description": "Restricts posts, pages, WooCommerce products and custom post types by user role.",
   "homepage": "https://github.com/industrialdev/wicket-wp-private-content",
   "keywords": [
     "wordpress",

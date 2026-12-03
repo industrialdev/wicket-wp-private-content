@@ -51,7 +51,7 @@ class WPPCP_Groups{
         
             add_meta_box(
                         'wppcp-groups-general',
-                        __( 'WP Private Content Plus - Add New Users', 'wppcp' ),
+                        __( 'Wicket Private Content - Add New Users', 'wppcp' ),
                         array($this,'add_group_user'),
                         WPPCP_GROUPS_POST_TYPE,
                         'normal',
@@ -60,7 +60,7 @@ class WPPCP_Groups{
 
             add_meta_box(
                         'wppcp-groups-users',
-                        __( 'WP Private Content Plus - Group Members', 'wppcp' ),
+                        __( 'Wicket Private Content - Group Members', 'wppcp' ),
                         array($this,'list_group_user'),
                         WPPCP_GROUPS_POST_TYPE,
                         'normal',

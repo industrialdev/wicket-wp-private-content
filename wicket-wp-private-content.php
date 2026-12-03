@@ -2,7 +2,7 @@
 /*
   Plugin Name:       Wicket Private Content
   Plugin URI:        https://github.com/industrialdev/wicket-wp-private-content
-  Description:       Restricts posts, pages, WooCommerce products and custom post types by user role. Wicket-maintained fork of WP Private Content Plus.
+  Description:       Restricts posts, pages, WooCommerce products and custom post types by user role.
   Version:           1.0.1
   Requires at least: 6.0
   Requires PHP:      8.0

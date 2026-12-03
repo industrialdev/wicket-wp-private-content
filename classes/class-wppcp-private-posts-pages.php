@@ -98,7 +98,7 @@ class WPPCP_Private_Posts_Pages{
                 if(!in_array($post_type, $skipped_types)){
                     add_meta_box(
                         'wppcp-post-restrictions',
-                        __( 'WP Private Content Plus - Restriction Settings', 'wppcp' ),
+                        __( 'Wicket Private Content - Restriction Settings', 'wppcp' ),
                         array($this,'add_post_restrictions'),
                         $post_type,
                         'normal',
@@ -118,7 +118,7 @@ class WPPCP_Private_Posts_Pages{
                 if(!in_array($post_type, $skipped_types)){
                     add_meta_box(
                         'wppcp-post-author-restrictions',
-                        __( 'WP Private Content Plus - Post Author Restrictions', 'wppcp' ),
+                        __( 'Wicket Private Content - Post Author Restrictions', 'wppcp' ),
                         array($this,'add_post_author_restrictions'),
                         $post_type,
                         'normal',

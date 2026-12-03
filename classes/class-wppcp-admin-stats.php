@@ -42,7 +42,7 @@ class WPPCP_Admin_Stats{
 		if($dashboard_restrictions_widget_status == '1'){    
 			wp_add_dashboard_widget(
 				'wppcp_dashboard_stats_widget',
-				__('WP Private Content Plus - Stats','wppcp'),
+				__('Wicket Private Content - Stats','wppcp'),
 				array($this,'wppcp_dashboard_stats_widget_display')
 			);
 
@@ -62,8 +62,8 @@ class WPPCP_Admin_Stats{
 		?>
 
 		<p>
-		<?php _e('Thank you for using <strong>WP Private Content Plus</strong> to protect your site.','wppcp'); ?>
-		<?php _e('You are using WP Private Content Plus to protect following data types.','wppcp'); ?>
+		<?php _e('Thank you for using <strong>Wicket Private Content</strong> to protect your site.','wppcp'); ?>
+		<?php _e('You are using Wicket Private Content to protect following data types.','wppcp'); ?>
 		</p>
 
 		
