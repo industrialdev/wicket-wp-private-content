@@ -201,8 +201,19 @@ function wppcp_admin_templates_allowed_html(){
     return $allowed_html;
 }
 
+/**
+ * 403 response for restricted posts in REST. Returned as a WP_REST_Response
+ * rather than a WP_Error: core (WP_REST_Posts_Controller::get_item calls
+ * link_header() on the result) and other rest_prepare filters (e.g. WPML)
+ * fatal when a rest_prepare_* filter returns a WP_Error.
+ */
+function wppcp_rest_forbidden_response() {
+    return rest_convert_error_to_response(
+        new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403))
+    );
+}
 
-function wppcp_rest_check_post_visibility($response, $post, $request) {               
+function wppcp_rest_check_post_visibility($response, $post, $request) {
 
     if (!is_user_logged_in()) {
 
@@ -214,7 +225,7 @@ function wppcp_rest_check_post_visibility($response, $post, $request) {
         if($site_lockdown_status == 'enabled' ) {
             $lockdown_allowed_posts = isset($lockdown_data['lockdown_allowed_posts']) ? (array) $lockdown_data['lockdown_allowed_posts'] : array();
             if(!in_array($post->ID,$lockdown_allowed_posts)){
-                return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+                return wppcp_rest_forbidden_response();
             }            
         }
 
@@ -222,18 +233,19 @@ function wppcp_rest_check_post_visibility($response, $post, $request) {
         $global_post_restriction = isset($private_content_settings['global_post_restriction']) ? $private_content_settings['global_post_restriction'] : array();
         $restrict_all_posts_status = isset($global_post_restriction['restrict_all_posts_status']) ? $global_post_restriction['restrict_all_posts_status'] :'0';
         if($restrict_all_posts_status == '1' ) {
-            return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+            return wppcp_rest_forbidden_response();
         }
 
         // Handle post/page restrictions
         $visibility = get_post_meta( $post->ID, '_wppcp_post_page_visibility', true );
         if( in_array( trim($visibility) , array('member','role','users') )   ){
-            return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+            return wppcp_rest_forbidden_response();
         }
     }
     return $response;
 }
-add_filter('rest_prepare_post', 'wppcp_rest_check_post_visibility', 10, 3);
+// Late priority: other rest_prepare filters (e.g. WPML) expect a WP_REST_Response, not a WP_Error.
+add_filter('rest_prepare_post', 'wppcp_rest_check_post_visibility', 999, 3);
 
 
 
@@ -249,7 +261,7 @@ function wppcp_rest_check_page_visibility($response, $post, $request) {
         if($site_lockdown_status == 'enabled' ) {
             $lockdown_allowed_posts = isset($lockdown_data['lockdown_allowed_posts']) ? (array) $lockdown_data['lockdown_allowed_posts'] : array();
             if(!in_array($post->ID,$lockdown_allowed_posts)){
-                return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+                return wppcp_rest_forbidden_response();
             }            
         }
 
@@ -257,18 +269,18 @@ function wppcp_rest_check_page_visibility($response, $post, $request) {
         $global_post_restriction = isset($private_content_settings['global_page_restriction']) ? $private_content_settings['global_page_restriction'] : array();
         $restrict_all_posts_status = isset($global_post_restriction['restrict_all_pages_status']) ? $global_post_restriction['restrict_all_pages_status'] :'0';
         if($restrict_all_posts_status == '1' ) {
-            return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+            return wppcp_rest_forbidden_response();
         }
 
         // Handle post/page restrictions
         $visibility = get_post_meta( $post->ID, '_wppcp_post_page_visibility', true );
         if( in_array( trim($visibility) , array('member','role','users') )   ){
-            return new WP_Error('rest_forbidden', esc_html__('You are not authorized to view this post.', 'wppcp'), array('status' => 403));
+            return wppcp_rest_forbidden_response();
         }
     }
     return $response;
 }
-add_filter('rest_prepare_page', 'wppcp_rest_check_page_visibility', 10, 3);
+add_filter('rest_prepare_page', 'wppcp_rest_check_page_visibility', 999, 3);
 
 
 

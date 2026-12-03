@@ -8,13 +8,51 @@ class WPPCP_Password_Protected_Content{
     
     public $current_user;
     public $private_content_settings;
-    
+    public $password_protect_status = FALSE;
+    public $password_protect_error = '';
+
+    const ACCESS_COOKIE = 'wppcp_global_password_protected_status';
+
     /* intialize the settings and shortcodes */
     public function __construct(){
         global $wppcp;
 
-        add_action('init', array($this, 'init'));           
-        add_filter('template_include', array($this, 'validate_restrictions'),99);         
+        add_action('init', array($this, 'init'));
+        add_filter('template_include', array($this, 'validate_restrictions'),99);
+        // Feeds never reach template_include, so gate them separately.
+        add_action('template_redirect', array($this, 'validate_feed_restrictions'), 0);
+    }
+
+    /**
+     * Signed access token for the global password cookie. Derived from the
+     * site password and the auth salt, so it cannot be forged client side and
+     * is invalidated whenever the password changes.
+     */
+    public function get_access_token($site_password){
+        return hash_hmac('sha256', 'wppcp_global_password|' . trim($site_password), wp_salt('auth'));
+    }
+
+    public function has_valid_access_cookie($site_password){
+        if ( trim($site_password) === '' || ! isset( $_COOKIE[ self::ACCESS_COOKIE ] ) ) {
+            return FALSE;
+        }
+        return hash_equals( $this->get_access_token($site_password), (string) wp_unslash( $_COOKIE[ self::ACCESS_COOKIE ] ) );
+    }
+
+    /**
+     * Apply the global password protection to feeds, which bypass
+     * template_include. Reuses validate_restrictions() with a sentinel
+     * template: if it swaps in the password form, the feed is refused.
+     */
+    public function validate_feed_restrictions(){
+        if ( ! is_feed() ) {
+            return;
+        }
+
+        $sentinel = '__wppcp_feed__';
+        if ( $this->validate_restrictions($sentinel) !== $sentinel ) {
+            wp_die( esc_html__('This content is password protected.','wppcp'), '', array( 'response' => 403 ) );
+        }
     }
 
     public function init(){
@@ -31,8 +69,8 @@ class WPPCP_Password_Protected_Content{
         $protected_form_header = isset($password_settings['password_form_title']) ? $password_settings['password_form_title'] : __('Protected Content','wppcp');
         $protected_form_message = isset($password_settings['password_form_message']) ? $password_settings['password_form_message'] : __('This content is password protected. Please enter the password to view the content.','wppcp');
          
-        $site_password_status = isset( $_COOKIE['wppcp_global_password_protected_status'] ) ? sanitize_text_field($_COOKIE['wppcp_global_password_protected_status']) : 'INACTIVE';
-     
+        $site_password_status = $this->has_valid_access_cookie($site_password) ? 'ACTIVE' : 'INACTIVE';
+
 
         if(!isset($private_content_settings['general']['private_content_module_status'])){
             return $template;        
@@ -109,8 +147,6 @@ class WPPCP_Password_Protected_Content{
     }
 
     public function verify_global_password_protection($site_password){
-        $site_password_status = isset( $_COOKIE['wppcp_global_password_protected_status'] ) ? sanitize_text_field($_COOKIE['wppcp_global_password_protected_status']) : 'INACTIVE';
-           
         $this->password_protect_error = '';
         $this->password_protect_status = FALSE;
         if ( isset( $_POST['site_protect_password_submit'] ) ) {
@@ -126,9 +162,14 @@ class WPPCP_Password_Protected_Content{
 
             $site_protect_password = isset($_POST['site_protect_password']) ? sanitize_text_field($_POST['site_protect_password']) : '';
 
-            if(trim($site_password) == trim($site_protect_password) ){
-                setcookie( 'wppcp_global_password_protected_status' , 'ACTIVE' , strtotime( '+1 year' ) , "/");
-                $site_password_status = 'ACTIVE';
+            if( trim($site_password) !== '' && hash_equals( (string) trim($site_password), (string) trim($site_protect_password) ) ){
+                setcookie( self::ACCESS_COOKIE, $this->get_access_token($site_password), array(
+                    'expires'  => strtotime( '+1 year' ),
+                    'path'     => '/',
+                    'secure'   => is_ssl(),
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ) );
                 $this->password_protect_status = TRUE;
             }else{
                 $this->password_protect_error = __('Please enter valid password.','wppcp');

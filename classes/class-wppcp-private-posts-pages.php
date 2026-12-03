@@ -24,7 +24,64 @@ class WPPCP_Private_Posts_Pages{
         
         add_filter( 'woocommerce_product_is_visible', array($this,'woocommerce_product_is_visible'),10,2);
         add_filter( 'bbp_get_forum_content', array($this,'bbporess_forum_is_visible'),10,2);
-                                   
+
+        // Redact excerpts of restricted posts in every loop (secondary queries,
+        // theme listing blocks, feeds), not only the main query.
+        add_filter( 'get_the_excerpt', array($this,'restrict_excerpt'), 99, 2);
+
+    }
+
+    public function restricted_message(){
+        return apply_filters('wppcp_archive_page_restrict_message', __('You don\'t have permission to view the content','wppcp'), array());
+    }
+
+    /* Replace content and excerpt of a post object the current user may not view. */
+    private function redact_post_object($post_obj){
+        $post_obj->post_content = $this->restricted_message();
+        $post_obj->post_excerpt = $post_obj->post_content;
+    }
+
+    /* Whether the current user passes the post, global and author restrictions for a post. */
+    public function current_user_can_view_post($post_id){
+        $private_content_settings = get_option('wppcp_options');
+
+        if(!isset($private_content_settings['general']['private_content_module_status'])){
+            return TRUE;
+        }
+
+        if(current_user_can('manage_options') || current_user_can('wppcp_manage_options') ){
+            return TRUE;
+        }
+
+        $this->current_user = wp_get_current_user();
+
+        $protection_status = $this->protection_status($post_id);
+        if(!$protection_status){
+            return FALSE;
+        }
+        if(trim($protection_status) == 'none' && !$this->global_protection_status($post_id)){
+            return FALSE;
+        }
+
+        $author_visibility = get_post_meta( $post_id, '_wppcp_post_page_author_visibility', true );
+        if( $author_visibility != '' && $author_visibility != 'no' && !$this->protection_author_status($post_id) ){
+            return FALSE;
+        }
+
+        return TRUE;
+    }
+
+    public function restrict_excerpt($excerpt, $post = null){
+        if ( is_admin() && ! wp_doing_ajax() ) {
+            return $excerpt;
+        }
+
+        $post = get_post($post);
+        if ( ! $post instanceof WP_Post ) {
+            return $excerpt;
+        }
+
+        return $this->current_user_can_view_post($post->ID) ? $excerpt : $this->restricted_message();
     }
 
     public function init(){
@@ -208,15 +265,15 @@ class WPPCP_Private_Posts_Pages{
                 foreach ($wp_query->posts as $key => $post_obj) {
                     $protection_status = $this->protection_status($post_obj->ID);
                     if(!$protection_status){
-                        $wp_query->posts[$key]->post_content = apply_filters('wppcp_archive_page_restrict_message', __('You don\'t have permission to view the content','wppcp'), array());
+                        $this->redact_post_object($wp_query->posts[$key]);
                     }else{
                         if(trim($protection_status) == 'none'){
 
                             if($this->global_protection_status($post_obj->ID)){
-                                
-                            }else{                               
-                               $wp_query->posts[$key]->post_content = apply_filters('wppcp_archive_page_restrict_message', __('You don\'t have permission to view the content','wppcp'), array());
-                                                  
+
+                            }else{
+                               $this->redact_post_object($wp_query->posts[$key]);
+
                             }
                         }
                         
@@ -511,7 +568,7 @@ class WPPCP_Private_Posts_Pages{
                 foreach ($wp_query->posts as $key => $post_obj) {
                     $protection_status = $this->protection_author_status($post_obj->ID);
                     if(!$protection_status){
-                        $wp_query->posts[$key]->post_content = apply_filters('wppcp_archive_page_restrict_message', __('You don\'t have permission to view the content','wppcp'), array());
+                        $this->redact_post_object($wp_query->posts[$key]);
                     }
                 }
             }
