@@ -11,6 +11,7 @@
   License:           GPL-2.0-or-later
   License URI:       https://www.gnu.org/licenses/gpl-2.0.html
   Text Domain:       wppcp
+  Domain Path:       /languages
  */
 
 
@@ -234,7 +235,7 @@ function WP_Private_Content_Plus() {
 
 add_action('init', 'wppcp_load_textdomain');
 function wppcp_load_textdomain() {
-    load_plugin_textdomain( 'wppcp', false,dirname(plugin_basename(__FILE__)).'/lang');
+    load_plugin_textdomain( 'wppcp', false, dirname(plugin_basename(__FILE__)).'/languages');
 }
 
 function wppcp_save_plugin_data(){
