@@ -1,11 +1,16 @@
 <?php
 /*
-  Plugin Name: WP Private Content Plus
-  Plugin URI: https://www.wpexpertdeveloper.com/wp-private-content-plus/
-  Description: Advanced private content restrictions for WordPress
-  Version: 3.6.2
-  Author: Rakhitha Nimesh
-  Author URI: https://www.wpexpertdeveloper.com
+  Plugin Name:       Wicket Private Content
+  Plugin URI:        https://github.com/industrialdev/wicket-wp-private-content
+  Description:       Restricts posts, pages, WooCommerce products and custom post types by user role. Wicket-maintained fork of WP Private Content Plus.
+  Version:           1.0.0
+  Requires at least: 6.0
+  Requires PHP:      8.0
+  Author:            Wicket
+  Author URI:        https://wicket.io
+  License:           GPL-2.0-or-later
+  License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+  Text Domain:       wppcp
  */
 
 
@@ -13,7 +18,7 @@
 if( !defined( 'ABSPATH' ) ) exit;
 
 if ( ! defined( 'WPPCP_VERSION' ) ) {
-    define( 'WPPCP_VERSION', '3.6.2' );
+    define( 'WPPCP_VERSION', get_file_data( __FILE__, array('Version' => 'Version') )['Version'] );
 }
 
 register_activation_hook( __FILE__, 'wppcp_install_db_tables' );
@@ -213,8 +218,7 @@ if( !class_exists( 'WP_Private_Content_Plus' ) ) {
         }
 
         public function plugin_listing_links($links){
-            $links[] = '<a href="https://www.wpexpertdeveloper.com/wp-private-content-plus/"><b>' . __( 'Documentation', 'wppcp' ) . '</b></a>';
-            $links[] = '<a href="https://www.wpexpertdeveloper.com/wp-private-content-pro/"><b>' . __( 'Upgrade to PRO', 'wppcp' ) . '</b></a>';
+            $links[] = '<a href="https://github.com/industrialdev/wicket-wp-private-content"><b>' . __( 'Documentation', 'wppcp' ) . '</b></a>';
 
             return $links;
         }

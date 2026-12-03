@@ -1,0 +1,30 @@
+{
+  "authors": [
+    {
+      "email": "info@wicket.io",
+      "homepage": "https://wicket.io",
+      "name": "Wicket Inc."
+    }
+  ],
+  "config": {
+    "platform-check": false,
+    "sort-packages": true
+  },
+  "description": "Restricts posts, pages, WooCommerce products and custom post types by user role. Wicket-maintained fork of WP Private Content Plus.",
+  "homepage": "https://github.com/industrialdev/wicket-wp-private-content",
+  "keywords": [
+    "wordpress",
+    "content-restriction",
+    "user-roles",
+    "wicket"
+  ],
+  "type": "wordpress-plugin",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "minimum-stability": "stable",
+  "name": "industrialdev/wicket-wp-private-content",
+  "prefer-stable": true,
+  "require": {
+    "php": ">=8.2"
+  }
+}
