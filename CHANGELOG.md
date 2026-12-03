@@ -5,6 +5,22 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 <!-- new releases inserted below this line -->
 
+## [1.0.1] - 2026-12-03
+
+### Fixed
+- **ui:** role panel hidden on load for role-restricted posts
+- **security:** patch CVE-2025-10720 and CVE-2025-4390
+
+### Documentation
+- use canonical GPL-2.0 license text
+
+### Maintenance
+- add release bot ci scripts
+- remove vendor branding and upsell surfaces
+- **BREAKING** rebrand as Wicket Private Content
+- import upstream wp-private-content-plus 3.6.2
+
+
 ## [1.0.0] - 2026-12-03
 
 ### Fork
