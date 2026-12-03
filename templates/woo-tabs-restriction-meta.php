@@ -18,6 +18,7 @@
     if( $visibility == 'role'){
     	$show_role_field = " style='display:block;' ";
     }
+    // $show_role_field is a static inline style; esc_attr() would mangle its quotes into invalid CSS.
 
 ?>
 
@@ -36,7 +37,7 @@
 </div>
 <div class="wppcp-clear"></div>
 
-<div id="wppcp_woo_tabs_role_panel" class="wppcp_post_meta_row" <?php echo esc_attr($show_role_field); ?> >
+<div id="wppcp_woo_tabs_role_panel" class="wppcp_post_meta_row" <?php echo $show_role_field; ?> >
 	<div class="wppcp_post_meta_row_label"><strong><?php _e('Allowed User Roles','wppcp'); ?></strong></div>
 	<div class="wppcp_post_meta_row_field">
 		<?php foreach($user_roles as $role_key => $role){

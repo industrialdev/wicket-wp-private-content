@@ -28,6 +28,8 @@
     	$show_users_field = " style='display:block;' ";
     }
 
+    // $show_*_field is a static inline style; esc_attr() would mangle its quotes into invalid CSS.
+
     echo wp_kses_post(wppcp_display_info_buttons('https://www.wpexpertdeveloper.com/restrict-posts-pages-custom-post-types/',
      'post-restrictions-meta'));
 ?>
@@ -73,7 +75,7 @@
 </div>
 <div class="wppcp-clear"></div>
 
-<div id="wppcp_post_page_role_panel" class="wppcp_post_meta_row" <?php echo esc_attr($show_role_field); ?> >
+<div id="wppcp_post_page_role_panel" class="wppcp_post_meta_row" <?php echo $show_role_field; ?> >
 	<div class="wppcp_post_meta_row_label"><strong><?php _e('Allowed User Roles','wppcp'); ?></strong></div>
 	<div class="wppcp_post_meta_row_field">
 		<?php foreach($user_roles as $role_key => $role){
@@ -92,7 +94,7 @@
 
 </div>
 
-<div id="wppcp_post_page_users_panel" class="wppcp_post_meta_row" <?php echo esc_attr($show_users_field); ?> >
+<div id="wppcp_post_page_users_panel" class="wppcp_post_meta_row" <?php echo $show_users_field; ?> >
 	<div class="wppcp_post_meta_row_label"><strong><?php _e('Allowed Users','wppcp'); ?></strong></div>
 	<div class="wppcp_post_meta_row_field" style="width:500px;">
 		
