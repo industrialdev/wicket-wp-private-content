@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 <!-- new releases inserted below this line -->
 
+## [1.0.2] - 2026-12-03
+
+### Maintenance
+- rename user-facing branding to Wicket Private Content
+- use standard languages directory
+
+
 ## [1.0.1] - 2026-12-03
 
 ### Fixed
